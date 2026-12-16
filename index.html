@@ -20,6 +20,15 @@ footer{background:var(--ink);color:#fff;padding:30px 0}.foot{display:flex;align-
 @media(max-width:700px){.wrap{width:calc(100% - 28px)}header{padding:14px 0}.head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}.brand{display:flex;align-items:center;gap:6px;min-width:0}.brand svg{width:34px;height:42px;flex:none}.brand-name{font-size:11px;letter-spacing:.2em;line-height:1.05;white-space:nowrap}.brand-name span{font-size:9px;letter-spacing:.32em;margin-top:4px}.sponsor{display:flex;align-items:center;justify-content:flex-end;gap:6px;text-align:left;min-width:0}.sponsor-mark{font-size:28px;line-height:.85;padding-right:6px;border-right:1px solid var(--gold)}.sponsor-copy{font-size:10px;line-height:1.08;letter-spacing:.035em;white-space:nowrap}.sponsor-copy span{font-size:9px;margin-top:2px}.auction-banner{align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:12px;padding:23px 16px}.auction-banner>div{width:100%}.auction-banner .tag{font-size:10px;letter-spacing:.14em;line-height:1.5}.auction-banner h3{font-size:19px;line-height:1.25;margin:7px 0 0}.auction-banner .date{font-size:clamp(27px,8vw,36px);line-height:1.1;white-space:nowrap}.rules-grid{grid-template-columns:1fr}.hero{padding:58px 0 58px}.hero-inner{grid-template-columns:1fr;gap:24px}.hero-art{display:none}.hero .eyebrow{font-size:10px;letter-spacing:.12em;white-space:nowrap}.hero p{font-size:15px}.stats{margin-top:-20px}.stat{padding:18px 6px}.stat span{font-size:9px;letter-spacing:.1em}.sports{grid-template-columns:1fr}.sport{padding:18px}.team-grid{grid-template-columns:1fr}section{padding:58px 0}.foot{flex-direction:column;text-align:center}}
 @media(max-width:390px){.brand svg{width:30px;height:38px}.brand-name{font-size:10px;letter-spacing:.16em}.brand-name span{font-size:8px;letter-spacing:.27em}.sponsor-mark{font-size:25px}.sponsor-copy{font-size:9px}.sponsor-copy span{font-size:8px}.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--line)}}
 
+.anthem-consent{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:22px;background:rgba(8,13,23,.78);backdrop-filter:blur(5px)}
+.anthem-dialog{width:min(420px,100%);padding:30px 26px;border:1px solid rgba(230,173,66,.55);border-radius:20px;background:#fffaf0;text-align:center;box-shadow:0 24px 70px #0006}
+.anthem-dialog .music-mark{font-size:34px;margin-bottom:10px}
+.anthem-dialog h2{font-size:24px;letter-spacing:-.03em;margin:0 0 10px}
+.anthem-dialog p{font-size:14px;line-height:1.6;color:#697386;margin:0 0 22px}
+.anthem-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.anthem-actions button{border-radius:999px;padding:12px 18px;font:800 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+.anthem-allow{border:1px solid var(--gold);background:var(--gold);color:var(--ink)}
+.anthem-skip{border:1px solid var(--line);background:#fff;color:var(--ink)}
 .anthem-play{position:fixed;right:18px;bottom:18px;z-index:10;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--ink);padding:12px 18px;font:800 12px/1 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 8px 24px #0003;cursor:pointer;display:none}
 .anthem-play.visible{display:block}
 .anthem-play:hover{filter:brightness(1.06)}
@@ -62,23 +71,45 @@ footer{background:var(--ink);color:#fff;padding:30px 0}.foot{display:flex;align-
 </main>
 <footer><div class="wrap foot"><strong>SWITCH PREMIER LEAGUE · SEASON 02</strong><span class="credit">Designed with <span class="heart">♥</span> by Amit Gandhi</span></div></footer>
 
-<audio id="splash-anthem" preload="auto" autoplay>
+<audio id="splash-anthem" preload="auto">
   <source src="https://raw.githubusercontent.com/amitajitgandhi/mock-up-page/main/SS_Anthem.mp3" type="audio/mpeg">
 </audio>
+<div id="anthem-consent" class="anthem-consent" role="dialog" aria-modal="true" aria-labelledby="anthem-title" aria-describedby="anthem-description">
+  <div class="anthem-dialog">
+    <div class="music-mark" aria-hidden="true">♪</div>
+    <h2 id="anthem-title">Play the League Anthem?</h2>
+    <p id="anthem-description">Would you like the Switch Premier League anthem to play while you explore the page?</p>
+    <div class="anthem-actions">
+      <button id="anthem-allow" class="anthem-allow" type="button">▶ Allow & Play</button>
+      <button id="anthem-skip" class="anthem-skip" type="button">Continue Without Audio</button>
+    </div>
+  </div>
+</div>
 <button id="anthem-play" class="anthem-play" type="button" aria-label="Play Switch Premier League anthem">▶ Play Anthem</button>
 <script>
 (() => {
   const anthem = document.getElementById('splash-anthem');
+  const consent = document.getElementById('anthem-consent');
+  const allowButton = document.getElementById('anthem-allow');
+  const skipButton = document.getElementById('anthem-skip');
   const playButton = document.getElementById('anthem-play');
+
   const startPlayback = () => anthem.play().then(() => {
     playButton.classList.remove('visible');
   }).catch(() => {
     playButton.classList.add('visible');
   });
-  playButton.addEventListener('click', () => {
+
+  allowButton.addEventListener('click', () => {
+    consent.remove();
     startPlayback();
   });
-  window.addEventListener('load', startPlayback, { once: true });
+
+  skipButton.addEventListener('click', () => {
+    consent.remove();
+  });
+
+  playButton.addEventListener('click', startPlayback);
 })();
 </script>
 </body></html>
